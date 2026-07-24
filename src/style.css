@@ -1,0 +1,250 @@
+/* Tailwind CSS Directives */
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --portfolio-green: #22c55e;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #242424;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.nav-bar {
+  width: 100%; /* Ensure it takes up the full width of the viewport */
+  max-width: 100%; /* Prevent overflow */
+}
+
+body,
+h1,
+p,
+a,
+button {
+  font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.card {
+  padding: 2em;
+}
+
+#app {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+}
+
+.section-padding {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+::selection {
+  color: #020617;
+  background: #4ade80;
+}
+
+/* Reusable reveal choreography */
+.js-motion .motion-reveal:not(.motion-children),
+.js-motion .motion-reveal.motion-children .motion-item {
+  opacity: 0;
+  transform:
+    translate3d(var(--motion-x, 0), var(--motion-y, 28px), 0)
+    scale(var(--motion-scale, 0.985));
+  filter: blur(5px);
+  transition:
+    opacity 720ms var(--motion-ease),
+    transform 860ms var(--motion-spring),
+    filter 720ms ease;
+  transition-delay: var(--motion-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.js-motion .motion-reveal.motion-children .motion-item {
+  transition-delay: var(--motion-item-delay, 0ms);
+}
+
+.js-motion .motion-reveal.is-visible:not(.motion-children),
+.js-motion .motion-reveal.motion-children.is-visible .motion-item {
+  opacity: 1;
+  transform: var(--motion-rest-transform, translate3d(0, 0, 0) scale(1));
+  filter: blur(0);
+  will-change: auto;
+}
+
+.motion-from-left {
+  --motion-x: -44px;
+  --motion-y: 0;
+}
+
+.motion-from-right {
+  --motion-x: 44px;
+  --motion-y: 0;
+}
+
+.motion-from-down {
+  --motion-y: -28px;
+}
+
+.motion-from-scale {
+  --motion-y: 0;
+  --motion-scale: 0.92;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes icon-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.2) rotate(-5deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js-motion .motion-reveal:not(.motion-children),
+  .js-motion .motion-reveal.motion-children .motion-item {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .section-padding {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
